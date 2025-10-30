@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Sosiologi Interaktif</title>
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter untuk tampilan modern */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container" class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-6 sm:p-10 my-8">
+        <!-- Konten Kuis Akan Dimuat Di Sini Oleh JavaScript -->
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-6 text-center">Kuis Sosiologi</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Interaksi Sosial & Perilaku Menyimpang (Fase E)</p>
+
+        <div id="question-display">
+            <!-- Soal, Opsi, dan Feedback akan dimuat di sini -->
+            <div class="text-center text-gray-500">Memuat soal...</div>
+        </div>
+
+        <div id="score-display" class="mt-8 pt-4 border-t border-gray-200">
+            <!-- Informasi Skor dan Navigasi akan dimuat di sini -->
+        </div>
+    </div>
+
+    <script>
+        // Data Kuis dalam format JSON (dibuat dalam variabel global untuk kemudahan akses)
+        const quizData = {
+            "questions": [
+                {
+                    "questionNumber": 1,
+                    "question": "Seorang siswa SMA sering melihat kakaknya sukses berbisnis online dan kemudian memutuskan untuk mempelajari strategi bisnis yang sama dan mendirikan toko daringnya sendiri. Tindakan siswa tersebut, yang mencontoh pola perilaku kakaknya secara mendalam, paling tepat dikategorikan sebagai faktor pendorong interaksi sosial berupa...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Simpati", "rationale": "Simpati adalah perasaan tertarik atau seolah-olah ikut merasakan apa yang dialami orang lain, tidak melibatkan proses meniru secara mendalam.", "isCorrect": false },
+                        { "text": "Sugesti", "rationale": "Sugesti adalah pandangan atau sikap yang diberikan oleh seseorang dan diterima oleh pihak lain tanpa pertimbangan rasional, berbeda dengan proses peniruan yang disengaja.", "isCorrect": false },
+                        { "text": "Imitasi", "rationale": "Imitasi adalah meniru perilaku orang lain, tetapi biasanya tidak melibatkan proses yang sedalam identifikasi, yang merupakan peniruan menyeluruh.", "isCorrect": false },
+                        { "text": "Empati", "rationale": "Empati adalah kemampuan untuk benar-benar merasakan dan menempatkan diri pada posisi orang lain, lebih mendalam dari simpati dan tidak selalu berhubungan dengan peniruan tingkah laku.", "isCorrect": false },
+                        { "text": "Identifikasi", "rationale": "Identifikasi adalah kecenderungan untuk menjadi sama dengan pihak lain secara keseluruhan, termasuk sikap, nilai, dan perilakunya, seperti pada kasus siswa yang mencontoh strategi bisnis kakaknya secara mendalam.", "isCorrect": true }
+                    ],
+                    "hint": "Fokus pada tingkat kedalaman peniruan perilaku yang dilakukan oleh siswa tersebut terhadap kakaknya."
+                },
+                {
+                    "questionNumber": 2,
+                    "question": "Pemerintah Provinsi A dan perwakilan masyarakat adat B telah berunding selama berbulan-bulan mengenai pembangunan infrastruktur di wilayah konservasi. Meskipun telah tercapai kesepakatan bahwa pembangunan boleh dilanjutkan dengan syarat ketat perlindungan lingkungan dan budaya, masih ada kelompok kecil masyarakat adat yang secara diam-diam menyebarkan pamflet berisi keraguan dan kritik terhadap itikad baik pemerintah. Berdasarkan skenario ini, dinamika yang terjadi paling tepat dianalisis sebagai bentuk interaksi disosiatif...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Kompetisi", "rationale": "Kompetisi adalah persaingan untuk mencapai tujuan tertentu yang bersifat pribadi atau kelompok tanpa adanya unsur penghalang, sedangkan kasus ini melibatkan upaya tersembunyi untuk menggagalkan atau meragukan kesepakatan.", "isCorrect": false },
+                        { "text": "Asimilasi", "rationale": "Asimilasi adalah bentuk interaksi asosiatif, bukan disosiatif, yang mengarah pada penyatuan dua kebudayaan.", "isCorrect": false },
+                        { "text": "Konflik", "rationale": "Konflik melibatkan pertentangan terbuka dan kekerasan (atau ancaman kekerasan) untuk mencapai tujuan atau mengalahkan pihak lawan, berbeda dengan tindakan yang dilakukan secara diam-diam atau tersembunyi.", "isCorrect": false },
+                        { "text": "Kontravensi", "rationale": "Kontravensi adalah bentuk interaksi disosiatif yang berada di antara persaingan dan konflik, ditandai dengan sikap tidak suka yang tersembunyi, keraguan, dan penolakan yang tidak diungkapkan secara terbuka, sesuai dengan tindakan penyebaran pamflet rahasia.", "isCorrect": true },
+                        { "text": "Akomodasi", "rationale": "Akomodasi adalah upaya untuk meredakan konflik, yang merupakan bentuk interaksi asosiatif.", "isCorrect": false }
+                    ],
+                    "hint": "Perhatikan kata kunci 'secara diam-diam' dan 'menyebarkan keraguan'. Bentuk disosiatif apa yang bersifat tersembunyi antara persaingan dan konflik?"
+                },
+                {
+                    "questionNumber": 3,
+                    "question": "Dalam sebuah rapat virtual, seorang manajer memberikan paparan melalui video, dan peserta rapat mendengarkan serta sesekali mengirimkan pesan teks di kolom obrolan untuk mengajukan pertanyaan atau memberikan tanggapan. Situasi ini menunjukkan bahwa interaksi sosial telah terpenuhi. Syarat interaksi sosial yang terwujud secara simbolis dalam pesan teks yang dikirimkan oleh peserta rapat adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Kontak sosial primer", "rationale": "Kontak primer terjadi secara tatap muka, yang tidak terjadi pada komunikasi melalui pesan teks.", "isCorrect": false },
+                        { "text": "Kontak sosial sekunder langsung", "rationale": "Kontak sekunder langsung melibatkan penggunaan alat yang menghasilkan interaksi tatap muka secara langsung, seperti panggilan video, namun pesan teks adalah media tertulis.", "isCorrect": false },
+                        { "text": "Kontak sosial sekunder tidak langsung", "rationale": "Meskipun kontak terjadi melalui perantara (aplikasi), kontak ini tetap memerlukan respons dari penerima (pihak kedua) untuk menjadi interaksi, sehingga kontak yang terjadi cenderung sekunder (melalui media).", "isCorrect": false },
+                        { "text": "Komunikasi", "rationale": "Pesan teks adalah media di mana seseorang menyampaikan makna (gagasan, pertanyaan, tanggapan) kepada pihak lain menggunakan simbol bahasa, yang merupakan definisi dari komunikasi.", "isCorrect": true },
+                        { "text": "Sugesti dan Imitasi", "rationale": "Sugesti dan imitasi adalah faktor pendorong interaksi, bukan syarat dasar interaksi sosial.", "isCorrect": false }
+                    ],
+                    "hint": "Syarat dasar interaksi ada dua. Yang manakah yang melibatkan penyampaian makna melalui simbol, seperti teks?"
+                },
+                {
+                    "questionNumber": 4,
+                    "question": "Di suatu kawasan kumuh, banyak remaja putus sekolah yang kesulitan mendapatkan pekerjaan formal karena rendahnya pendidikan. Kondisi ini membuat mereka merasa tidak memiliki peluang untuk mencapai tujuan kesuksesan yang dihargai masyarakat, seperti memiliki harta dan status, melalui cara-cara yang sah. Akhirnya, sebagian dari mereka memilih untuk terlibat dalam tindakan kriminal ringan seperti pencopetan. Jika dianalisis menggunakan teori perilaku menyimpang klasik, fenomena ini paling relevan dengan teori...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Struktur Sosial (Anomie) oleh Robert K. Merton", "rationale": "Teori Anomie/Struktur Sosial Merton menjelaskan bahwa penyimpangan terjadi ketika ada ketidaksesuaian antara tujuan budaya yang ideal dengan sarana struktural yang tersedia untuk mencapainya, yang sangat sesuai dengan kasus keterbatasan sarana (pendidikan/pekerjaan) untuk mencapai tujuan (kesuksesan/harta).", "isCorrect": true },
+                        { "text": "Diferensiasi Asosiasi oleh Edwin H. Sutherland", "rationale": "Teori ini berfokus pada proses belajar menyimpang melalui interaksi dengan kelompok yang berperilaku menyimpang, bukan pada ketidaksesuaian antara tujuan dan sarana.", "isCorrect": false },
+                        { "text": "Labelling (Penandaan) oleh Howard S. Becker", "rationale": "Teori ini menjelaskan penyimpangan sebagai hasil dari pemberian cap atau label oleh masyarakat, bukan karena tekanan struktural dalam mencapai tujuan.", "isCorrect": false },
+                        { "text": "Fungsi oleh Emile Durkheim", "rationale": "Durkheim menjelaskan anomie sebagai kondisi tanpa norma, tetapi Merton mengembangkannya menjadi teori yang lebih spesifik mengenai ketegangan tujuan dan sarana, yang lebih cocok untuk kasus ini.", "isCorrect": false },
+                        { "text": "Kontrol Sosial oleh Travis Hirschi", "rationale": "Teori Kontrol Sosial berfokus pada lemahnya ikatan individu dengan masyarakat (attachment, commitment, involvement, belief) sebagai penyebab penyimpangan, bukan pada tekanan ekonomi atau struktural.", "isCorrect": false }
+                    ],
+                    "hint": "Fokus pada adanya 'ketidaksesuaian' antara harapan masyarakat (tujuan) dan kenyataan yang dialami oleh remaja (sarana yang terbatas)."
+                },
+                {
+                    "questionNumber": 5,
+                    "question": "Masyarakat transmigran A yang mayoritas bersuku Jawa bermukim di dekat masyarakat lokal B yang bersuku Batak Toba. Setelah puluhan tahun, terjadi perkawinan campur, dan anak-anak dari pernikahan tersebut menggunakan nama keluarga Batak tetapi dalam kehidupan sehari-hari lebih sering menggunakan bahasa Jawa sebagai bahasa komunikasi, dan merayakan Lebaran serta Natal dengan menu masakan yang merupakan perpaduan Jawa-Batak. Proses interaksi asosiatif yang paling mendominasi dalam skenario ini adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Akulturasi", "rationale": "Akulturasi adalah percampuran dua kebudayaan tanpa menghilangkan ciri khas kebudayaan asli, seperti penggunaan nama Batak (ciri asli tetap ada) dan masakan perpaduan (ciri asli Jawa dan Batak tetap ada), yang lebih dominan daripada asimilasi yang cenderung menghilangkan ciri asli.", "isCorrect": false },
+                        { "text": "Akomodasi", "rationale": "Akomodasi adalah upaya meredakan pertentangan atau konflik, bukan proses peleburan atau percampuran budaya.", "isCorrect": false },
+                        { "text": "Asimilasi", "rationale": "Asimilasi adalah proses peleburan kebudayaan hingga menghilangkan ciri khas kebudayaan asli dan membentuk kebudayaan baru, yang kurang tepat karena ciri khas Batak (nama keluarga) dan Jawa (bahasa dan masakan) masih terlihat jelas.", "isCorrect": true },
+                        { "text": "Koersi", "rationale": "Koersi adalah bentuk akomodasi yang dilakukan dengan paksaan, yang merupakan bentuk interaksi asosiatif untuk meredakan konflik, tidak relevan dengan kasus percampuran budaya.", "isCorrect": false },
+                        { "text": "Kerja Sama (Kooperasi)", "rationale": "Kerja sama adalah usaha bersama untuk mencapai satu tujuan, bukan proses peleburan atau percampuran budaya.", "isCorrect": false }
+                    ],
+                    "hint": "Cermati apakah ciri-ciri khas dari masing-masing budaya (Jawa dan Batak) masih ada atau sudah melebur sepenuhnya. Akulturasi dan Asimilasi adalah pilihan yang perlu dibedakan."
+                },
+                {
+                    "questionNumber": 6,
+                    "question": "Sebuah konflik antar-desa akibat sengketa batas wilayah berhasil diselesaikan melalui mediasi oleh pemerintah daerah, meskipun dengan rasa tidak puas yang masih tersisa di antara kedua belah pihak. Setelah mediasi, kedua desa sepakat untuk membangun pos keamanan bersama di perbatasan. Analisis dampak positif dan negatif konflik berdasarkan skenario tersebut adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Negatif: Konflik telah menciptakan kerusakan fisik yang tidak dapat diperbaiki. Positif: Menciptakan kohesi yang lebih kuat di dalam masing-masing kelompok, tetapi bukan antar-kelompok.", "rationale": "Kerusakan fisik tidak disebutkan, dan kohesi intra-kelompok tidak menjadi fokus utama dari kesepakatan pos keamanan bersama.", "isCorrect": false },
+                        { "text": "Negatif: Konflik merenggangkan ikatan sosial dan memunculkan rasa tidak puas. Positif: Konflik memicu pembentukan norma baru (pos keamanan bersama) yang merupakan bentuk *compromise* (kompromi).", "isCorrect": true, "rationale": "Rasa tidak puas dan renggangnya ikatan sosial adalah dampak negatif yang jelas. Pembentukan pos keamanan bersama adalah contoh nyata dari upaya penyesuaian yang mengarah pada pembentukan norma baru atau sarana pengendalian, yang merupakan fungsi positif konflik setelah diselesaikan." },
+                        { "text": "Negatif: Konflik menyebabkan akomodasi yang terpaksa. Positif: Memperjelas aspek-aspek kehidupan yang belum tuntas, yaitu sengketa batas wilayah.", "rationale": "Meskipun sengketa batas wilayah diperjelas, namun 'akomodasi terpaksa' (koersi) tidak selalu menjadi dampak negatif utama, dan dampak yang paling jelas adalah lahirnya norma baru.", "isCorrect": false },
+                        { "text": "Negatif: Rasa tidak puas hanya bersifat sementara. Positif: Konflik memperkuat rasa persatuan hanya pada elit desa, bukan pada masyarakat umum.", "rationale": "Rasa tidak puas adalah konsekuensi yang persisten dan perlu diatasi, dan fokus pada elit desa tidak mewakili dampak positif yang nyata bagi interaksi antar-desa.", "isCorrect": false },
+                        { "text": "Negatif: Merupakan bentuk *arbitration* (arbitrasi) yang tidak efektif. Positif: Menghidupkan kembali nilai dan norma lama yang sempat memudar.", "rationale": "Prosesnya adalah mediasi, bukan arbitrasi. Tidak ada informasi bahwa konflik menghidupkan kembali norma lama, melainkan menciptakan norma baru (pos keamanan bersama).", "isCorrect": false }
+                    ],
+                    "hint": "Analisis dampak konflik harus melihat konsekuensi segera (negatif) dan konsekuensi jangka panjang/penyelesaiannya (positif). Pos keamanan bersama adalah hasil nyata dari penyelesaian tersebut."
+                },
+                {
+                    "questionNumber": 7,
+                    "question": "Seorang karyawan A terlambat datang ke kantor hanya sekali karena sakit parah dan langsung mendapatkan surat teguran. Di sisi lain, karyawan B sering kali pulang lebih awal dari jadwal, bahkan tiga kali dalam seminggu, tetapi tidak pernah ditegur. Berdasarkan konsep perilaku menyimpang dan pengendalian sosial, kasus karyawan B paling tepat dikategorikan sebagai perilaku menyimpang...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Primer", "rationale": "Penyimpangan primer adalah penyimpangan yang bersifat sementara, tidak berulang-ulang, dan dapat ditoleransi. Karyawan B melakukannya secara berulang (tiga kali seminggu).", "isCorrect": false },
+                        { "text": "Positif", "rationale": "Penyimpangan positif adalah penyimpangan yang terarah pada nilai-nilai sosial yang ideal dan dapat diterima oleh masyarakat (misalnya perintis perubahan), berbeda dengan pelanggaran jam kerja.", "isCorrect": false },
+                        { "text": "Situasional", "rationale": "Penyimpangan situasional merujuk pada penyimpangan yang hanya terjadi dalam kondisi atau situasi tertentu, bukan penyimpangan yang berulang dan sudah menjadi pola perilaku.", "isCorrect": false },
+                        { "text": "Individual", "rationale": "Penyimpangan individual adalah tindakan menyimpang yang dilakukan oleh satu orang, tetapi klasifikasi ini kurang spesifik dibandingkan penyimpangan sekunder dalam konteks frekuensi.", "isCorrect": false },
+                        { "text": "Sekunder", "rationale": "Perilaku pulang lebih awal yang dilakukan secara berulang-ulang (tiga kali seminggu) dan sudah menjadi pola hidup merupakan ciri dari perilaku menyimpang sekunder.", "isCorrect": true }
+                    ],
+                    "hint": "Perhatikan frekuensi atau intensitas dilakukannya tindakan menyimpang tersebut. Apakah ia hanya sesekali atau sudah menjadi kebiasaan?"
+                },
+                {
+                    "questionNumber": 8,
+                    "question": "Seorang remaja yang pernah tertangkap mencuri di pusat perbelanjaan dibebaskan dengan perjanjian. Namun, sejak saat itu, masyarakat di lingkungannya selalu memanggilnya 'si pencuri' dan menghindarinya, membuatnya sulit mendapat pekerjaan. Karena putus asa, remaja tersebut akhirnya benar-benar bergabung dengan geng pencuri profesional. Jika dianalisis, perubahan perilaku remaja ini dari penyimpangan primer menjadi sekunder paling tepat dijelaskan oleh teori...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Kontrol Sosial", "rationale": "Teori Kontrol Sosial berfokus pada lemahnya ikatan sosial yang mencegah penyimpangan, bukan pada bagaimana cap masyarakat memengaruhi identitas menyimpang.", "isCorrect": false },
+                        { "text": "Anomie", "rationale": "Teori Anomie berfokus pada ketidaksesuaian antara tujuan dan sarana yang sah, bukan pada dampak labeling terhadap identitas diri.", "isCorrect": false },
+                        { "text": "Subkebudayaan Menyimpang", "rationale": "Teori ini menjelaskan penyimpangan yang dilakukan secara berkelompok dengan norma tersendiri, tetapi tidak menjelaskan transisi dari penyimpangan individu menjadi penyimpangan yang dilegitimasi oleh masyarakat.", "isCorrect": false },
+                        { "text": "Labelling (Penandaan)", "rationale": "Teori Labelling menjelaskan bahwa penyimpangan sekunder terjadi karena masyarakat memberikan cap (label) kepada individu, yang kemudian diterima oleh individu tersebut sebagai identitas dirinya dan mendorongnya untuk mengulang atau memperkuat perilaku menyimpang tersebut.", "isCorrect": true },
+                        { "text": "Diferensiasi Asosiasi", "rationale": "Teori Diferensiasi Asosiasi menjelaskan bahwa penyimpangan dipelajari melalui interaksi dengan kelompok, tetapi kasus ini lebih menekankan pada peran cap masyarakat sebagai pemicu utama.", "isCorrect": false }
+                    ],
+                    "hint": "Fokus pada peran 'cap' atau 'julukan' yang diberikan oleh masyarakat terhadap perilaku menyimpang individu, yang pada akhirnya mengubah identitas dan perilaku remaja tersebut."
+                },
+                {
+                    "questionNumber": 9,
+                    "question": "Pemerintah menerbitkan peraturan baru yang mengatur tentang denda yang sangat tinggi bagi perusahaan yang terbukti membuang limbah industri secara ilegal ke sungai. Penerapan peraturan ini bertujuan untuk memberikan sanksi tegas setelah terjadinya pelanggaran. Berdasarkan sifatnya, jenis pengendalian sosial yang diterapkan oleh pemerintah ini adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Preventif", "rationale": "Pengendalian preventif dilakukan sebelum terjadi penyimpangan, seperti sosialisasi atau imbauan, berbeda dengan penetapan denda yang dilakukan setelah penyimpangan terjadi.", "isCorrect": false },
+                        { "text": "Kuratif", "rationale": "Pengendalian kuratif berfokus pada upaya penyembuhan atau rehabilitasi individu yang sudah menyimpang, bukan pada pemberian sanksi atau hukuman.", "isCorrect": false },
+                        { "text": "Informal", "rationale": "Pengendalian informal dilakukan oleh masyarakat tanpa lembaga resmi, sedangkan denda oleh pemerintah merupakan pengendalian formal.", "isCorrect": false },
+                        { "text": "Persuasif", "rationale": "Pengendalian persuasif dilakukan dengan cara membujuk atau mengarahkan agar individu taat pada norma tanpa paksaan, berbeda dengan denda yang bersifat memaksa.", "isCorrect": false },
+                        { "text": "Represif", "rationale": "Pengendalian represif dilakukan setelah terjadi penyimpangan, dengan tujuan mengembalikan keadaan seperti semula atau memberikan hukuman agar pelanggaran tidak terulang, yang sesuai dengan penetapan denda tinggi bagi pelanggar limbah.", "isCorrect": true }
+                    ],
+                    "hint": "Cari tahu apakah pengendalian tersebut dilakukan sebelum (preventif) atau sesudah (represif) pelanggaran terjadi."
+                },
+                {
+                    "questionNumber": 10,
+                    "question": "Dalam konteks interaksi disosiatif, Kontravensi dan Konflik sama-sama melibatkan pertentangan. Namun, dalam kasus sengketa pilkada yang diakhiri dengan demonstrasi anarkis oleh pihak yang kalah, dinamika ini lebih tepat disebut Konflik daripada Kontravensi, karena...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Konflik melibatkan penggunaan alat komunikasi tidak langsung, sedangkan kontravensi bersifat tatap muka.", "rationale": "Baik konflik maupun kontravensi dapat melibatkan komunikasi langsung maupun tidak langsung, dan konflik sering kali melibatkan kekerasan fisik yang lebih dari sekadar tatap muka.", "isCorrect": false },
+                        { "text": "Kontravensi bertujuan untuk mendapatkan keuntungan, sementara konflik bertujuan untuk mencapai kedamaian.", "rationale": "Tujuan konflik adalah mengalahkan lawan, bukan mencapai kedamaian, dan kontravensi lebih kepada menghalangi atau meragukan lawan secara tersembunyi.", "isCorrect": false },
+                        { "text": "Konflik ditandai dengan pertentangan terbuka dan penggunaan kekerasan, sedangkan kontravensi ditandai dengan pertentangan tersembunyi dan keraguan.", "rationale": "Demonstrasi anarkis adalah bentuk pertentangan terbuka dan penggunaan kekerasan/ancaman yang jelas, yang merupakan ciri utama dari konflik, berbeda dengan sifat kontravensi yang tersembunyi.", "isCorrect": true },
+                        { "text": "Kontravensi terjadi hanya dalam jangka pendek, sedangkan konflik terjadi dalam jangka panjang.", "rationale": "Durasi bukanlah ciri pembeda utama antara kontravensi dan konflik, melainkan tingkat keterbukuran dan intensitas pertentangan.", "isCorrect": false },
+                        { "text": "Konflik hanya terjadi pada kelompok, sedangkan kontravensi terjadi pada individu.", "rationale": "Baik konflik maupun kontravensi dapat terjadi pada level individu maupun kelompok.", "isCorrect": false }
+                    ],
+                    "hint": "Pembeda utama antara kontravensi dan konflik terletak pada tingkat keterbukuran dan intensitas tindakan yang ditunjukkan."
+                },
+                {
+                    "questionNumber": 11,
+                    "question": "Seorang relawan medis mendengar cerita pilu seorang korban bencana alam yang kehilangan seluruh keluarganya. Relawan tersebut tidak hanya merasakan kesedihan yang mendalam, tetapi juga terdorong untuk memberikan bantuan berupa terapi psikologis dan mencarikan orang tua asuh bagi korban. Tindakan relawan ini menunjukkan faktor pendorong interaksi sosial yang berupa...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Simpati", "rationale": "Simpati adalah perasaan tertarik atau ikut merasakan tanpa melibatkan tindakan nyata yang mendalam untuk mengatasi masalah.", "isCorrect": false },
+                        { "text": "Sugesti", "rationale": "Sugesti adalah pengaruh yang diterima tanpa pertimbangan rasional, tidak relevan dengan respons emosional dan tindakan nyata relawan.", "isCorrect": false },
+                        { "text": "Imitasi", "rationale": "Imitasi adalah meniru perilaku orang lain, yang tidak sesuai dengan tindakan relawan yang didorong oleh perasaan terhadap penderitaan korban.", "isCorrect": false },
+                        { "text": "Identifikasi", "rationale": "Identifikasi adalah peniruan menyeluruh terhadap individu lain, yang tidak sesuai dengan kasus ini.", "isCorrect": false },
+                        { "text": "Empati", "rationale": "Empati adalah kemampuan untuk memahami dan merasakan penderitaan orang lain seolah-olah mengalaminya sendiri, yang kemudian memicu tindakan nyata untuk membantu dan mengatasi masalah, yang sangat sesuai dengan tindakan relawan.", "isCorrect": true }
+                    ],
+                    "hint": "Fokus pada peran perasaan yang memicu tindakan nyata dan kepedulian mendalam. Apakah ini hanya sekadar 'ikut merasakan' atau 'merasakan seperti orang lain'?"
+                },
+                {
+                    "questionNumber": 12,
+                    "question": "Dalam proses sosialisasi seorang anak, tahapan meniru gaya bicara seorang tokoh di televisi merupakan *imitasi*, sementara ketika anak tersebut menjadikan tokoh tersebut sebagai pahlawan dan berusaha menjiwai seluruh sikap serta nilai-nilai tokoh tersebut, ia telah mencapai tahap *identifikasi*. Analisis yang paling tepat mengenai hubungan antara imitasi dan identifikasi sebagai faktor interaksi sosial adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Imitasi adalah hasil akhir dari identifikasi yang berhasil diinternalisasi oleh individu.", "rationale": "Justru sebaliknya, imitasi adalah tahap awal, dan identifikasi adalah hasil akhir dari proses peniruan yang mendalam.", "isCorrect": false },
+                        { "text": "Imitasi dan identifikasi adalah dua proses yang selalu terjadi secara bersamaan tanpa ada perbedaan tingkatan.", "rationale": "Keduanya dibedakan berdasarkan tingkat kedalaman peniruan, di mana imitasi lebih dangkal dan identifikasi lebih mendalam.", "isCorrect": false },
+                        { "text": "Identifikasi merupakan proses peniruan yang lebih mendalam, di mana individu berusaha menyamakan diri secara total, yang sering kali diawali dengan proses imitasi yang selektif.", "isCorrect": true, "rationale": "Identifikasi adalah bentuk peniruan yang lebih mendalam dan menyeluruh, yang secara logis sering berawal dari peniruan yang lebih sederhana atau imitasi." },
+                        { "text": "Keduanya termasuk dalam faktor sugesti karena melibatkan penerimaan pengaruh dari pihak lain tanpa pertimbangan rasional.", "rationale": "Imitasi dan identifikasi adalah faktor yang berbeda dari sugesti, karena imitasi/identifikasi melibatkan peniruan, sedangkan sugesti melibatkan penerimaan pengaruh tanpa proses peniruan fisik.", "isCorrect": false },
+                        { "text": "Identifikasi adalah peniruan yang disengaja, sedangkan imitasi adalah peniruan yang tidak disengaja.", "rationale": "Baik imitasi maupun identifikasi sering kali melibatkan kesengajaan dalam peniruan, perbedaannya ada pada tingkat kedalaman peniruan.", "isCorrect": false }
+                    ],
+                    "hint": "Tinjau kembali perbedaan mendasar antara imitasi dan identifikasi, terutama dari segi tingkat kedalaman peniruan."
+                },
+                {
+                    "questionNumber": 13,
+                    "question": "Di kota-kota besar, muncul kelompok-kelompok remaja yang tidak memiliki pekerjaan tetap dan secara kolektif memilih gaya hidup yang berlawanan dengan norma umum, seperti tato dan tindik yang berlebihan, serta sering terlibat dalam vandalisme. Kelompok ini memiliki norma, nilai, dan simbol komunikasi mereka sendiri yang berbeda dari masyarakat sekitarnya. Jenis perilaku menyimpang yang dilakukan oleh kelompok ini paling tepat dikategorikan sebagai...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Penyimpangan Individual", "rationale": "Penyimpangan ini dilakukan oleh sekelompok orang (kolektif), bukan hanya satu individu.", "isCorrect": false },
+                        { "text": "Penyimpangan Primer", "rationale": "Penyimpangan primer hanya sesekali dan tidak terorganisir. Kelompok ini sudah memiliki pola perilaku, nilai, dan norma yang terorganisir.", "isCorrect": false },
+                        { "text": "Penyimpangan Sekunder", "rationale": "Meskipun penyimpangan ini bersifat berulang, namun penyebutan 'penyimpangan subkultural' lebih spesifik untuk penyimpangan yang terorganisir dan memiliki norma sendiri.", "isCorrect": false },
+                        { "text": "Penyimpangan Kelompok Terorganisir", "rationale": "Meskipun mereka adalah kelompok, istilah yang paling spesifik untuk kelompok yang memiliki nilai dan norma tandingan adalah subkebudayaan menyimpang.", "isCorrect": false },
+                        { "text": "Penyimpangan Subkebudayaan (Subkultural)", "isCorrect": true, "rationale": "Penyimpangan subkebudayaan terjadi ketika sekelompok orang memiliki nilai, norma, dan gaya hidup yang secara sistematis bertentangan dengan kebudayaan dominan, yang sesuai dengan ciri-ciri kelompok remaja dalam skenario." }
+                    ],
+                    "hint": "Perhatikan bahwa kelompok ini tidak hanya menyimpang secara kolektif tetapi juga telah mengembangkan 'norma dan simbol komunikasi mereka sendiri'."
+                },
+                {
+                    "questionNumber": 14,
+                    "question": "Seorang kepala sekolah memutuskan untuk menerapkan 'sistem poin' yang ketat di sekolah. Setiap siswa yang melanggar tata tertib (seperti terlambat atau tidak mengerjakan tugas) akan mendapatkan poin. Jika poin mencapai batas tertentu, siswa akan dipanggil orang tuanya, diskors, bahkan dikeluarkan. Berdasarkan fungsinya, kepala sekolah dan peraturan sekolah (sistem poin) merupakan agen pengendalian sosial formal yang berfungsi sebagai...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Preventif", "rationale": "Meskipun ada efek preventif, fungsi utama sistem poin adalah memberikan sanksi segera setelah terjadi pelanggaran, bukan sekadar sosialisasi.", "isCorrect": false },
+                        { "text": "Kuratif", "rationale": "Kuratif lebih berfokus pada rehabilitasi, sedangkan sistem poin adalah tindakan disipliner yang lebih bersifat represif.", "isCorrect": false },
+                        { "text": "Represif", "isCorrect": true, "rationale": "Sistem poin dirancang untuk menindaklanjuti pelanggaran yang sudah terjadi (Represif), dengan harapan dapat menghentikan penyimpangan (Kuratif), tetapi sanksi segera dan tegas setelah pelanggaran menempatkannya pada kategori Represif." },
+                        { "text": "Informal", "rationale": "Sekolah adalah institusi formal dengan aturan tertulis (sistem poin), sehingga pengendaliannya adalah formal.", "isCorrect": false },
+                        { "text": "Persuasif", "rationale": "Sistem poin menggunakan ancaman sanksi (skorsing/pengeluaran), yang bukan merupakan persuasi murni.", "isCorrect": false }
+                    ],
+                    "hint": "Kategorikan jenis pengendalian sosial berdasarkan waktu pemberian sanksi: apakah sebelum (Preventif) atau sesudah (Represif) pelanggaran terjadi."
+                },
+                {
+                    "questionNumber": 15,
+                    "question": "Seorang anak dari keluarga Tionghoa yang tinggal di Indonesia fasih berbahasa Indonesia dan Mandarin. Ia merayakan Imlek dengan tradisi Tionghoa, namun saat Idulfitri ia ikut menikmati makanan khas lebaran tetangganya, bahkan ia turut serta membagikan makanan khas Imlek kepada tetangganya tersebut. Proses percampuran budaya yang terjadi dalam skenario ini, di mana unsur-unsur budaya asli Tionghoa dan Indonesia saling berdampingan tanpa menghilangkan ciri khas aslinya, disebut...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Asimilasi", "rationale": "Asimilasi adalah peleburan budaya hingga ciri khas asli hilang. Dalam kasus ini, ciri khas Tionghoa (Imlek dan Mandarin) masih dipertahankan.", "isCorrect": false },
+                        { "text": "Akomodasi", "rationale": "Akomodasi adalah upaya meredakan pertentangan, bukan proses percampuran atau penerimaan budaya.", "isCorrect": false },
+                        { "text": "Kompromi", "rationale": "Kompromi adalah bentuk akomodasi, yaitu kedua pihak saling mengurangi tuntutan, bukan proses percampuran budaya.", "isCorrect": false },
+                        { "text": "Kerja Sama", "rationale": "Kerja sama adalah usaha bersama untuk mencapai tujuan, bukan proses percampuran budaya.", "isCorrect": false },
+                        { "text": "Akulturasi", "isCorrect": true, "rationale": "Akulturasi adalah proses percampuran dua kebudayaan tanpa menghilangkan ciri khas kebudayaan asli masing-masing, ditunjukkan dengan tetap merayakan Imlek (ciri Tionghoa) sambil menikmati tradisi Idulfitri (ciri Indonesia)." }
+                    ],
+                    "hint": "Cermati apakah ciri khas budaya asli (Tionghoa) masih ada (Akulturasi) atau sudah melebur (Asimilasi) dengan budaya baru (Indonesia)."
+                },
+                {
+                    "questionNumber": 16,
+                    "question": "Di sebuah lingkungan, terdapat sekelompok anak muda yang sering berkumpul. Di antara mereka, ada beberapa yang telah terlibat dalam kegiatan perjudian dan penggunaan narkoba. Anak-anak yang baru bergabung, pada awalnya sangat menentang kegiatan tersebut. Namun, setelah berulang kali berinteraksi intensif dengan anggota lama, mereka akhirnya mempelajari dan mengadopsi pola perilaku menyimpang tersebut. Kasus ini paling tepat dianalisis menggunakan Teori Diferensiasi Asosiasi, karena...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Tujuan utama anak muda (kesuksesan) tidak dapat dicapai dengan cara yang sah (Anomie), sehingga mereka memilih cara menyimpang.", "rationale": "Ini adalah konsep Teori Anomie Merton, bukan Diferensiasi Asosiasi.", "isCorrect": false },
+                        { "text": "Penyimpangan terjadi karena masyarakat memberikan label 'berandalan' kepada anak-anak tersebut, yang kemudian diterima sebagai identitas diri (Labelling).", "rationale": "Ini adalah konsep Teori Labelling, bukan Diferensiasi Asosiasi.", "isCorrect": false },
+                        { "text": "Perilaku menyimpang, seperti perilaku konvensional, dipelajari melalui interaksi intensif dengan kelompok yang memiliki definisi dan pola menyimpang.", "isCorrect": true, "rationale": "Teori Diferensiasi Asosiasi (Sutherland) berpendapat bahwa perilaku menyimpang dipelajari melalui interaksi dan komunikasi dengan orang lain, terutama dalam kelompok yang akrab (asosiasi diferensial)." },
+                        { "text": "Anak-anak tersebut memiliki ikatan sosial yang lemah dengan nilai-nilai masyarakat (Kontrol Sosial), sehingga mudah terjerumus dalam penyimpangan.", "rationale": "Ini adalah konsep Teori Kontrol Sosial, bukan Diferensiasi Asosiasi.", "isCorrect": false },
+                        { "text": "Penyimpangan terjadi akibat tidak adanya norma yang jelas (Anomie Durkheim) di lingkungan tersebut, yang menyebabkan kebingungan perilaku.", "rationale": "Meskipun relevan, kasus ini lebih menekankan pada proses belajar, yang merupakan fokus utama Diferensiasi Asosiasi.", "isCorrect": false }
+                    ],
+                    "hint": "Fokus pada peran 'interaksi intensif' yang menyebabkan anak-anak tersebut 'mempelajari dan mengadopsi' perilaku menyimpang dari teman-teman mereka."
+                },
+                {
+                    "questionNumber": 17,
+                    "question": "Seorang warga yang kedapatan mencuri helm di lingkungan perumahan dihukum dengan cara diarak keliling kompleks dengan helm curian dikalungkan di lehernya. Tindakan ini dilakukan oleh warga setempat tanpa melibatkan aparat kepolisian, bertujuan agar pelaku merasa malu dan jera, serta memberikan peringatan kepada warga lain. Berdasarkan lembaga dan cara pelaksanaannya, bentuk pengendalian sosial ini diklasifikasikan sebagai...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Formal represif", "rationale": "Pengendalian formal dilakukan oleh lembaga resmi (polisi, pengadilan). Tindakan ini dilakukan oleh warga (informal).", "isCorrect": false },
+                        { "text": "Formal preventif", "rationale": "Pengendalian ini terjadi setelah pelanggaran (represif) dan dilakukan oleh warga (informal).", "isCorrect": false },
+                        { "text": "Informal persuasif", "rationale": "Tindakan diarak adalah bentuk paksaan atau hukuman (koersif), bukan persuasi (bujukan).", "isCorrect": false },
+                        { "text": "Informal represif", "isCorrect": true, "rationale": "Tindakan ini dilakukan oleh masyarakat (informal) dan diberikan setelah terjadi pelanggaran (represif) dengan unsur paksaan untuk memberikan efek jera." },
+                        { "text": "Formal koersif", "rationale": "Meskipun bersifat koersif (memaksa), pengendalian ini dilakukan oleh warga, sehingga dikategorikan informal.", "isCorrect": false }
+                    ],
+                    "hint": "Kategorikan berdasarkan pelaksana (Formal vs Informal) dan waktu pemberian sanksi (Preventif vs Represif)."
+                },
+                {
+                    "questionNumber": 18,
+                    "question": "Seorang mahasiswi memilih untuk mengambil jurusan teknik mesin, yang secara tradisional didominasi oleh laki-laki, dan ia lulus dengan predikat terbaik serta kemudian menjadi manajer produksi di pabrik besar. Secara umum, pilihan ini dianggap menyimpang dari norma gender tradisional, tetapi masyarakat menghargai capaian prestasinya. Analisis mengapa perilaku ini dikategorikan sebagai 'Penyimpangan Positif' adalah karena...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Perilaku tersebut bersifat sementara dan dapat ditoleransi oleh masyarakat (Penyimpangan Primer).", "rationale": "Penyimpangan positif bersifat menetap, bukan sementara, dan fokusnya pada dampak inovatif, bukan toleransi.", "isCorrect": false },
+                        { "text": "Perilaku tersebut melanggar norma yang berlaku, tetapi secara eksplisit bertujuan untuk mencapai nilai-nilai sosial yang ideal (prestasi dan kesetaraan gender).", "isCorrect": true, "rationale": "Penyimpangan positif adalah penyimpangan dari norma *lama* yang justru membawa *kemajuan* dan mengarah pada norma *baru* yang ideal, seperti kesetaraan gender dan profesionalisme tinggi." },
+                        { "text": "Masyarakat sudah memberikan label 'wanita tangguh' yang mendorongnya untuk mengulang penyimpangan tersebut (Labelling).", "rationale": "Meskipun ada unsur labeling, esensi penyimpangan positif adalah dampak kemajuannya, bukan sekadar pelabelan.", "isCorrect": false },
+                        { "text": "Perilaku tersebut merupakan bentuk inovasi untuk mencapai tujuan yang disepakati masyarakat melalui cara yang tidak sah (Anomie Inovasi).", "rationale": "Anomie Inovasi biasanya merujuk pada penyimpangan negatif (misalnya korupsi). Penyimpangan positif menggunakan cara yang sah, tetapi melanggar norma tradisional.", "isCorrect": false },
+                        { "text": "Pilihan jurusan dan profesi adalah urusan pribadi dan tidak dapat dikategorikan sebagai perilaku menyimpang sosial.", "rationale": "Selama pilihan tersebut bertentangan dengan norma gender tradisional masyarakat, ia dapat dikategorikan sebagai perilaku menyimpang, dalam hal ini positif.", "isCorrect": false }
+                    ],
+                    "hint": "Cari tahu mengapa penyimpangan yang satu ini, meskipun melanggar norma tradisional, justru dihargai dan dianggap membawa manfaat bagi masyarakat."
+                },
+                {
+                    "questionNumber": 19,
+                    "question": "Dua perusahaan teknologi bersaing ketat untuk menjadi yang pertama meluncurkan ponsel dengan fitur kecerdasan buatan terbaru. Mereka saling berlomba dalam inovasi, efisiensi produksi, dan strategi pemasaran yang agresif. Meskipun persaingan ini sangat intensif, kedua perusahaan tetap mematuhi hukum persaingan yang berlaku dan tidak saling menjatuhkan dengan cara-cara ilegal. Bentuk interaksi disosiatif ini paling tepat diklasifikasikan sebagai...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Konflik", "rationale": "Konflik melibatkan pertentangan terbuka dengan ancaman kekerasan atau tindakan ilegal untuk mengalahkan lawan, yang tidak terjadi dalam kasus ini.", "isCorrect": false },
+                        { "text": "Kontravensi", "rationale": "Kontravensi adalah pertentangan tersembunyi (keraguan, kritik diam-diam), yang berbeda dengan persaingan terbuka dalam inovasi dan pemasaran.", "isCorrect": false },
+                        { "text": "Kerja Sama (Kooperasi)", "rationale": "Persaingan adalah interaksi disosiatif (memisahkan), bukan asosiatif (menyatukan).", "isCorrect": false },
+                        { "text": "Akomodasi", "rationale": "Akomodasi adalah upaya meredakan konflik, bukan bentuk pertentangan aktif.", "isCorrect": false },
+                        { "text": "Persaingan (Kompetisi)", "isCorrect": true, "rationale": "Persaingan adalah perjuangan untuk mencapai tujuan tertentu secara pribadi atau kelompok tanpa adanya unsur penghalang atau kekerasan, dan tetap mematuhi norma dan aturan yang berlaku, sesuai dengan skenario." }
+                    ],
+                    "hint": "Fokus pada karakteristik persaingan yang 'intensif' namun dilakukan 'sesuai aturan dan tanpa kekerasan' atau tindakan ilegal."
+                },
+                {
+                    "questionNumber": 20,
+                    "question": "Interaksi sosial memiliki peran krusial dalam membentuk perilaku menyimpang. Analisis yang paling tepat mengenai keterkaitan sebab-akibat antara interaksi sosial dan perilaku menyimpang adalah...",
+                    "imageUrl": null,
+                    "answerOptions": [
+                        { "text": "Perilaku menyimpang hanya terjadi ketika interaksi sosial primer tidak berfungsi, dan tidak pernah disebabkan oleh interaksi sekunder.", "rationale": "Perilaku menyimpang dapat terjadi pada interaksi primer (misalnya penyimpangan keluarga) dan sekunder (misalnya penyimpangan yang dipelajari dari media).", "isCorrect": false },
+                        { "text": "Interaksi sosial dapat menjadi media transmisi norma menyimpang (Diferensiasi Asosiasi) dan menjadi sarana pelabelan yang memperkuat identitas menyimpang (Labelling).", "isCorrect": true, "rationale": "Interaksi sosial adalah inti dari dua teori utama perilaku menyimpang: belajar menyimpang dari kelompok (Diferensiasi Asosiasi) dan proses cap masyarakat (Labelling), yang keduanya menjelaskan bagaimana penyimpangan dibentuk dan diperkuat." },
+                        { "text": "Semua interaksi sosial yang disosiatif (konflik, kontravensi, persaingan) secara otomatis akan menghasilkan perilaku menyimpang.", "rationale": "Interaksi disosiatif adalah hal yang wajar dan tidak selalu menghasilkan penyimpangan, selama masih dalam koridor norma yang berlaku.", "isCorrect": false },
+                        { "text": "Hanya interaksi sosial yang bersifat paksaan (koersi) yang dapat memicu perilaku menyimpang, sedangkan interaksi persuasi tidak relevan.", "rationale": "Interaksi koersif dapat memicu konflik, tetapi penyimpangan memiliki banyak sumber, termasuk belajar dari kelompok (Diferensiasi Asosiasi) yang tidak selalu bersifat koersif.", "isCorrect": false },
+                        { "text": "Keterkaitan utama adalah bahwa interaksi sosial asosiatif (kerja sama) berfungsi sebagai agen pengendalian sosial, sementara interaksi disosiatif (konflik) adalah penyebab mutlak penyimpangan.", "rationale": "Pernyataan ini terlalu menyederhanakan. Interaksi asosiatif juga dapat menjadi pemicu penyimpangan (misalnya penyimpangan yang dipelajari dalam kelompok yang akrab), dan disosiatif tidak selalu menyebabkan penyimpangan.", "isCorrect": false }
+                    ],
+                    "hint": "Cari keterkaitan yang paling komprehensif dari sudut pandang teori sosiologi. Ada dua teori utama penyimpangan yang sangat bergantung pada interaksi sosial sebagai mekanismenya."
+                }
+            ]
+        };
+
+        // State Global Aplikasi Kuis
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.questions.length).fill(null);
+        let isQuizCompleted = false;
+
+        const questionDisplay = document.getElementById('question-display');
+        const scoreDisplay = document.getElementById('score-display');
+        const totalQuestions = quizData.questions.length;
+
+        // Fungsi untuk menginisialisasi atau merender ulang kuis
+        function renderQuestion() {
+            if (isQuizCompleted) {
+                renderResult();
+                return;
+            }
+
+            const question = quizData.questions[currentQuestionIndex];
+            const hasAnswered = userAnswers[currentQuestionIndex] !== null;
+
+            let questionHtml = `
+                <div class="mb-6 p-4 border-l-4 border-blue-500 bg-blue-50 rounded-lg">
+                    <p class="text-sm font-semibold text-blue-600 mb-2">Soal ${currentQuestionIndex + 1} dari ${totalQuestions}</p>
+                    <p class="text-xl font-medium text-gray-800">${question.question}</p>
+                </div>
+            `;
+
+            // Render Pilihan Jawaban
+            questionHtml += '<div class="space-y-3">';
+            question.answerOptions.forEach((option, index) => {
+                const isSelected = hasAnswered && userAnswers[currentQuestionIndex].selectedIndex === index;
+                const isCorrectOption = option.isCorrect;
+                
+                let bgColor = 'bg-white hover:bg-blue-50';
+                let borderColor = 'border-gray-300';
+                let textColor = 'text-gray-700';
+                let icon = '';
+
+                if (hasAnswered) {
+                    if (isCorrectOption) {
+                        bgColor = 'bg-green-100';
+                        borderColor = 'border-green-500';
+                        icon = '<span class="text-green-600 font-bold ml-2">✓</span>';
+                    } else if (isSelected) {
+                        bgColor = 'bg-red-100';
+                        borderColor = 'border-red-500';
+                        icon = '<span class="text-red-600 font-bold ml-2">✗</span>';
+                    }
+                } else if (isSelected) {
+                    // Pre-selection visual for un-answered state (though handled by logic)
+                    bgColor = 'bg-blue-100';
+                    borderColor = 'border-blue-500';
+                }
+
+                questionHtml += `
+                    <div
+                        class="p-4 border-2 ${borderColor} ${bgColor} ${textColor} rounded-xl cursor-pointer transition duration-200"
+                        onclick="${hasAnswered ? '' : `selectAnswer(${index})`}"
+                    >
+                        <span class="font-bold mr-3">${String.fromCharCode(65 + index)}.</span>
+                        ${option.text}
+                        ${icon}
+                    </div>
+                `;
+            });
+            questionHtml += '</div>';
+
+            // Render Umpan Balik (Feedback) jika sudah dijawab
+            if (hasAnswered) {
+                const selectedIndex = userAnswers[currentQuestionIndex].selectedIndex;
+                const selectedOption = question.answerOptions[selectedIndex];
+                const isAnswerCorrect = selectedOption.isCorrect;
+                
+                const feedbackClass = isAnswerCorrect ? 'bg-green-50 border-green-400 text-green-700' : 'bg-red-50 border-red-400 text-red-700';
+                const feedbackTitle = isAnswerCorrect ? 'Jawaban Anda Benar!' : 'Jawaban Anda Salah.';
+                
+                let correctOptionText = '';
+                if (!isAnswerCorrect) {
+                    const correctOption = question.answerOptions.find(opt => opt.isCorrect);
+                    correctOptionText = `<p class="font-semibold mt-2">Jawaban Benar: ${String.fromCharCode(65 + question.answerOptions.indexOf(correctOption))}. ${correctOption.text}</p>`;
+                }
+
+                questionHtml += `
+                    <div class="mt-6 p-4 border-l-4 ${feedbackClass} rounded-lg shadow-inner">
+                        <h3 class="text-lg font-bold mb-2">${feedbackTitle}</h3>
+                        ${correctOptionText}
+                        <p class="mt-2 text-sm">${selectedOption.rationale}</p>
+                    </div>
+                `;
+            }
+
+            questionDisplay.innerHTML = questionHtml;
+            renderScoreAndNavigation();
+        }
+
+        // Fungsi untuk menangani pemilihan jawaban
+        function selectAnswer(selectedIndex) {
+            const question = quizData.questions[currentQuestionIndex];
+            const selectedOption = question.answerOptions[selectedIndex];
+            
+            // Rekam jawaban
+            userAnswers[currentQuestionIndex] = {
+                selectedIndex: selectedIndex,
+                isCorrect: selectedOption.isCorrect
+            };
+
+            // Render ulang untuk menampilkan feedback
+            renderQuestion();
+        }
+
+        // Fungsi untuk merender tampilan skor dan navigasi
+        function renderScoreAndNavigation() {
+            const correctAnswers = userAnswers.filter(a => a && a.isCorrect).length;
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+
+            let navHtml = `
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                    <!-- Skor/Progress -->
+                    <div class="text-lg font-medium text-gray-700">
+                        <span class="font-bold text-blue-600">${answeredCount}</span>/${totalQuestions} dijawab. 
+                        Skor Benar: <span class="font-bold text-green-600">${correctAnswers}</span>
+                    </div>
+                    
+                    <!-- Navigasi -->
+                    <div class="flex space-x-3 w-full sm:w-auto">
+                        <button 
+                            onclick="prevQuestion()" 
+                            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+                            class="flex-1 sm:flex-none py-2 px-4 bg-gray-200 text-gray-700 font-semibold rounded-xl transition duration-150 ${currentQuestionIndex === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-300'}"
+                        >
+                            Kembali
+                        </button>
+                        <button 
+                            onclick="nextQuestion()" 
+                            class="flex-1 sm:flex-none py-2 px-6 bg-blue-600 text-white font-semibold rounded-xl shadow-md hover:bg-blue-700 transition duration-150"
+                        >
+                            ${currentQuestionIndex < totalQuestions - 1 ? 'Selanjutnya' : 'Selesai & Lihat Hasil'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            scoreDisplay.innerHTML = navHtml;
+        }
+
+        // Fungsi navigasi
+        function nextQuestion() {
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else if (currentQuestionIndex === totalQuestions - 1) {
+                isQuizCompleted = true;
+                renderResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                isQuizCompleted = false; // Jika kembali dari layar hasil
+                renderQuestion();
+            }
+        }
+
+        // Fungsi untuk merender layar hasil
+        function renderResult() {
+            const correctAnswers = userAnswers.filter(a => a && a.isCorrect).length;
+            const scorePercentage = (correctAnswers / totalQuestions) * 100;
+
+            let resultMessage = '';
+            let emoji = '';
+            let ringColor = 'border-red-500';
+
+            if (scorePercentage >= 80) {
+                resultMessage = 'Sangat Baik!';
+                emoji = '🎉';
+                ringColor = 'border-green-500';
+            } else if (scorePercentage >= 60) {
+                resultMessage = 'Baik!';
+                emoji = '👍';
+                ringColor = 'border-yellow-500';
+            } else {
+                resultMessage = 'Perlu ditingkatkan.';
+                emoji = '🤔';
+                ringColor = 'border-red-500';
+            }
+
+            questionDisplay.innerHTML = `
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg border-4 ${ringColor} transition-all duration-500">
+                    <div class="text-6xl mb-4">${emoji}</div>
+                    <h2 class="text-3xl font-extrabold text-gray-800 mb-2">Kuis Selesai!</h2>
+                    <p class="text-xl text-gray-600 mb-6">${resultMessage}</p>
+                    
+                    <div class="inline-block px-6 py-3 bg-blue-100 rounded-full shadow-md">
+                        <p class="text-2xl font-bold text-blue-800">Skor Akhir Anda: ${correctAnswers} / ${totalQuestions}</p>
+                        <p class="text-lg text-blue-600 mt-1">(${scorePercentage.toFixed(0)}%)</p>
+                    </div>
+
+                    <div class="mt-8">
+                        <button 
+                            onclick="resetQuiz()" 
+                            class="py-3 px-8 bg-green-600 text-white font-semibold rounded-xl shadow-lg hover:bg-green-700 transition duration-150"
+                        >
+                            Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Hapus tombol navigasi
+            scoreDisplay.innerHTML = `
+                <div class="text-center mt-6">
+                    <button 
+                        onclick="currentQuestionIndex = 0; isQuizCompleted = false; renderQuestion();" 
+                        class="text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                        Lihat Jawaban Awal
+                    </button>
+                </div>
+            `;
+        }
+        
+        // Fungsi untuk mereset kuis
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            isQuizCompleted = false;
+            renderQuestion();
+        }
+
+        // Inisialisasi Kuis saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
